@@ -131,7 +131,7 @@ After the arch strip in "What we’re about", "Our expertise" (خبراتنا) l
 
 ## Contact
 
-"Contact us" has its heading in the middle under a soft gold glow, then one white box with a gold border: the line "Have a story or a question? We are happy to hear from you.", a dark green pill button for each way to reach us (isnadmedia9@gmail.com, which opens the visitor's email app; +250 793 835 632, which starts a call on a phone; and WhatsApp us, `https://wa.me/250793835632`), then the promise not to publish anything without asking and the reply time. On phones the buttons stack, one per line. Instagram, TikTok and YouTube are in the footer.
+"Contact us" has its heading in the middle under a soft gold glow, then one white box with a gold border: the line "Have a story or a question? We are happy to hear from you.", a dark green pill button for each way to reach us (info@isnadmedia.org, which opens the visitor's email app; +250 793 835 632, which starts a call on a phone; and WhatsApp us, `https://wa.me/250793835632`), then the promise not to publish anything without asking and the reply time. On phones the buttons stack, one per line. Instagram, TikTok and YouTube are in the footer.
 
 They are in the `<section id="contact">` block of `index.html`. In a WhatsApp link, write the number with the country code and no `+`, spaces or dashes; in a phone (`tel:`) link, keep the `+` and leave out the spaces.
 
