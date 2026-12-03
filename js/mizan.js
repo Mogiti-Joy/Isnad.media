@@ -4,7 +4,6 @@
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- header: the menu on phones, and the gold line as the page is read ---------- */
@@ -44,7 +43,7 @@
   // Without the script, or with reduced motion, everything simply shows.
   if (!reduceMotion.matches) {
     document.documentElement.classList.add('js-reveal');
-    const rising = $$('.glance, .why__marks, .why__text, .storymap, .climate-card, .service, .reach li, .partner, .climate-story__text');
+    const rising = $$('.glance, .why__marks, .why__text, .climate-card, .service, .reach li, .partner, .climate-story__text');
     for (const el of rising) {
       el.classList.add('reveal');
       // cards in the same row follow one another
@@ -59,30 +58,6 @@
       }
     }, { rootMargin: '0px 0px -8% 0px' });
     for (const el of [...rising, ...$$('.eyebrow')]) seen.observe(el);
-  }
-
-  /* ---------- the map: a pin for every story that has a place ---------- */
-
-  // Each pin comes from a story card's data-place, data-lat and data-lng, so a new story only needs its card.
-  // Stories in the same place share a pin. The map (assets/mizan/africa.svg) is 10 units a degree, from 26°W and 39°N, 860 by 760.
-  const pins = $('#storyPins');
-  if (pins) {
-    const places = new Map();
-    for (const card of $$('.climate-card[data-lat]')) {
-      const key = `${card.dataset.lat},${card.dataset.lng}`;
-      places.set(key, [...(places.get(key) || []), card]);
-    }
-    for (const [key, cards] of places) {
-      const [lat, lng] = key.split(',').map(Number), place = cards[0].dataset.place;
-      const pin = document.createElement('a');
-      pin.className = 'pin';
-      pin.href = `#${cards[0].id}`;
-      pin.style.left = `${((lng + 26) / 86) * 100}%`;
-      pin.style.top = `${((39 - lat) / 76) * 100}%`;
-      pin.setAttribute('aria-label', `${place}: ${cards.map(c => $('.climate-card__title', c).textContent.trim()).join(', ')}`);
-      pin.innerHTML = `<span class="pin__label" aria-hidden="true">${esc(place.split(',')[0])}</span>`;
-      pins.append(pin);
-    }
   }
 
   const year = $('#year');

@@ -23,8 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
-<link rel="preload" as="image" href="../assets/mizan/hero.jpg">
-<link rel="stylesheet" href="../css/styles.css?v=90">
+<link rel="preload" as="image" href="../assets/mizan/hero-phone.jpg" media="(max-width: 760px)">
+<link rel="preload" as="image" imagesrcset="../assets/mizan/hero-md.jpg 1920w, ../assets/mizan/hero.jpg 2560w" imagesizes="100vw" media="(min-width: 761px)">
+<link rel="stylesheet" href="../css/styles.css?v=92">
 </head>
 <body>
 
@@ -78,9 +79,14 @@
 
 <!-- 1. Hero -->
 <section class="mizan-hero" aria-labelledby="mizan-title">
-  <!-- Behind the words, a photo from our footage. For now it is a stand-in from the Djenné story: replace assets/mizan/hero.jpg (and the preload at the top).
+  <!-- Behind the words, a photo from our footage. For now it is a stand-in from Wikimedia Commons, a camel herd on the green plains of Ba'adweyn, Somalia, after the rains:
+       replace assets/mizan/hero.jpg (2560 wide, for sharp screens), hero-md.jpg (1920 wide) and hero-phone.jpg (an upright 1080×1800 crop for phones),
+       keeping the preloads at the top in step, and remove its credit at the foot of the page.
        For a short muted loop instead, use <video class="mizan-hero__photo" src="…" poster="…" autoplay muted loop playsinline aria-hidden="true"></video>. -->
-  <img class="mizan-hero__photo" src="../assets/mizan/hero.jpg" width="1080" height="720" alt="" fetchpriority="high">
+  <picture>
+    <source media="(max-width: 760px)" srcset="../assets/mizan/hero-phone.jpg">
+    <img class="mizan-hero__photo" src="../assets/mizan/hero-md.jpg" srcset="../assets/mizan/hero-md.jpg 1920w, ../assets/mizan/hero.jpg 2560w" sizes="100vw" width="1920" height="1280" alt="" fetchpriority="high">
+  </picture>
   <div class="wrap mizan-hero__inner">
     <h1 class="mizan-hero__title" id="mizan-title">Mizan</h1>
     <p class="mizan-hero__ar" lang="ar" dir="rtl">ميزان</p>
@@ -122,25 +128,17 @@
   </div>
 </section>
 
-<!-- 4. Our climate stories: the map, then a card for each story.
-     A card's data-place, data-lat and data-lng put its pin on the map; leave them out until the story's place is known.
+<!-- 4. Our climate stories: a card for each story.
      To release a story, see "Mizan" in README.md. -->
 <section class="section" id="stories" aria-labelledby="stories-title">
   <div class="wrap">
     <header class="section__head section__head--center">
       <h2 class="eyebrow" id="stories-title"><span>Our climate stories</span><span class="eyebrow__ar" lang="ar" dir="rtl">قصص المناخ</span></h2>
+      <p class="section__lead">Stories from across Africa, starting in Kenya and growing country by country.</p>
     </header>
 
-    <figure class="storymap">
-      <div class="storymap__frame">
-        <img src="../assets/mizan/africa.svg" width="860" height="760" alt="A map of Africa, with a pin at each story’s place.">
-        <div class="storymap__pins" id="storyPins"></div>
-      </div>
-      <figcaption>Stories from across Africa, starting in Kenya and growing country by country.</figcaption>
-    </figure>
-
     <ol class="climate-cards">
-      <li class="climate-card" id="fasting-where-water-is-gold" data-place="Wajir, Kenya" data-lat="1.7471" data-lng="40.0573">
+      <li class="climate-card" id="fasting-where-water-is-gold">
         <div class="climate-card__thumb"><svg class="climate-card__mark" aria-hidden="true"><use href="#mark"/></svg><span class="climate-card__status">Coming soon</span></div>
         <p class="climate-card__place">Wajir · Kenya</p>
         <h3 class="climate-card__title">Fasting Where Water Is Gold</h3>
@@ -231,10 +229,11 @@
   </div>
   <div class="wrap footer__base">
     <p>© <span id="year">2026</span> Isnad Media</p>
+    <p>Opening photo: <a href="https://commons.wikimedia.org/wiki/File:Camel_herd_grazing_in_the_green_plains_of_Ba%27adweyn,_Mudug_Region_%E2%80%93_May_2025.png" target="_blank" rel="noopener">Omar Gadood</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
     <p><a href="../privacy.html">Privacy</a></p>
   </div>
 </footer>
 
-<script src="../js/mizan.js?v=1"></script>
+<script src="../js/mizan.js?v=2"></script>
 </body>
 </html>

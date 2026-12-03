@@ -98,19 +98,17 @@ Mizan (ميزان, "balance") is Isnad's climate theme. It covers all of Africa,
 | About us | The paragraph "Mizan: faith and climate", under Our name | `name__more` in `index.html` |
 | Home page | A deep green band with one photo, below From the Haramain, with the button **Explore climate stories** | `<section class="mizan-band">` in `index.html` |
 | The menu | **Mizan**, between Featured stories and Contact, on every page | `<nav class="site-nav">` |
-| Its own page | `isnadmedia.org/mizan`, in seven blocks: the opening, At a glance, Why this matters, Our climate stories (map and story cards), How we work, Our reach, Work with us | `mizan/index.html` |
+| Its own page | `isnadmedia.org/mizan`, in seven blocks: the opening, At a glance, Why this matters, Our climate stories (story cards), How we work, Our reach, Work with us | `mizan/index.html` |
 
-The name is always shown with its Arabic and its subtitle, Climate Stories from Muslim Africa. The styles are under `mizan` in `css/styles.css`, and the page's script (the menu, the map's pins, the words rising in) is `js/mizan.js`.
+The name is always shown with its Arabic and its subtitle, Climate Stories from Muslim Africa. The styles are under `mizan` in `css/styles.css`, and the page's script (the menu and the words rising in) is `js/mizan.js`.
 
 **Still to come from Isnad.** These show on the page in a dashed gold box, so they can't be missed (search the code for `tbc`):
 
-- **The photos.** The home page band and the opening of the Mizan page use stand-ins until the Mizan photos arrive: two frames from Isnad's own Djenné story, cropped above its words (`assets/mizan/home.jpg` and `assets/mizan/hero.jpg`, 1080 wide). Replace each file with the new photo, keeping its name, and change the band photo's description (`alt`) in `index.html`. Use real people from our footage, mixing regions so no single country dominates. For a short muted loop in the opening instead of a photo, there is a ready line in a comment above it in `mizan/index.html`.
+- **The photos.** The home page band and the opening of the Mizan page use stand-ins from Wikimedia Commons until the Mizan photos arrive (see "Photos" below): Tuareg women coming home from a desert well in the Algerian Sahara (`assets/mizan/home.jpg`, 1200×800), and a camel herd on the green plains of Ba'adweyn, Somalia, after the rains (`assets/mizan/hero.jpg`, 2560 wide for sharp screens, with `hero-md.jpg`, 1920 wide, and `hero-phone.jpg`, an upright 1080×1800 crop so phones get a sharp picture without loading the wide one). Replace each file with the new photo, keeping its name (for the opening, make all three sizes from the largest copy of the photo you have), change the band photo's description (`alt`) and size in `index.html`, and remove the stand-in's credit: on the band in `index.html`, and "Opening photo" at the foot of `mizan/index.html`. Use real people from our footage, mixing regions so no single country dominates. For a short muted loop in the opening instead of a photo, there is a ready line in a comment above it in `mizan/index.html`.
 - **The reach numbers** in Our reach (total views, and followers across TikTok, Instagram and YouTube). Replace each `<span class="reach__num tbc">[Number]</span>` with `<span class="reach__num">125K</span>`, for example.
 - **The title of the third story.** Replace `<span class="tbc">[Title to come]</span>` with the title.
-- **The places** of The Imam Who Plants Trees and the third story, for their tags and pins (see below).
+- **The places** of The Imam Who Plants Trees and the third story, for their tags.
 - **A partnership email**, if it should differ from info@isnadmedia.org. For now **Get in touch** goes to Contact on the home page.
-
-**The map.** The map of Africa (`assets/mizan/africa.svg`) is drawn from the same Natural Earth coastline and borders as the live map, with Africa in green and gold and the land around it faint. Each pin comes from a story card, so a new story needs nothing on the map itself: give its card `data-place`, `data-lat` and `data-lng`, for example `data-place="Wajir, Kenya" data-lat="1.7471" data-lng="40.0573"`. Stories in the same place share a pin, and tapping a pin moves to its story. A card without them simply has no pin.
 
 **The story cards.** Each story uses the same card: a picture, the place in capitals, the title, a one-line hook (under 20 words) and, once it is out, a Watch link. The three first stories are marked Coming soon. To release a story:
 
@@ -118,7 +116,7 @@ The name is always shown with its Arabic and its subtitle, Climate Stories from 
 2. Change its card in `mizan/index.html`: put a picture in place of the logo and Coming soon, make the title a link to the page, and add the Watch link:
 
 ```html
-<li class="climate-card" id="fasting-where-water-is-gold" data-place="Wajir, Kenya" data-lat="1.7471" data-lng="40.0573">
+<li class="climate-card" id="fasting-where-water-is-gold">
   <div class="climate-card__thumb"><img src="../assets/mizan/stories/fasting-where-water-is-gold-sm.jpg" width="800" height="1000" loading="lazy" alt=""></div>
   <p class="climate-card__place">Wajir · Kenya</p>
   <h3 class="climate-card__title"><a href="fasting-where-water-is-gold.html">Fasting Where Water Is Gold</a></h3>
@@ -261,18 +259,18 @@ and add `data-preview="assets/video/previews/NAME.mp4"` to the film's `<button c
 | `site.webmanifest` | The name, colours and icons used when someone adds the site to their phone's home screen |
 | `css/styles.css` | All styling (colours are at the top, under `:root`) |
 | `js/main.js` | Settings, prayer times, the live map, the shelves and full view |
-| `js/mizan.js` | The Mizan pages: the menu, the map's pins and the words rising in |
+| `js/mizan.js` | The Mizan pages: the menu and the words rising in |
 | `assets/` | Logo, icons, the link-preview picture and photos |
 | `assets/video/` | The films and their cover images |
 | `assets/masajid/` | The eight pages of the Djenné story in Masajid of Africa |
-| `assets/mizan/` | The Mizan map of Africa and its photos (for now, stand-ins from the Djenné story) |
+| `assets/mizan/` | The Mizan photos (for now, stand-ins from Wikimedia Commons) |
 | `serve.py` | Local preview server |
 | `_headers`, `.htaccess` | How long visitors' browsers keep each file (see "Data and caching") |
-| `originals/` | Earlier versions, not used by the page: `unused/` (files no longer on the page: the courtyards and Maghrib clips, an earlier Madinah photo, the Lamu and Swahili-door pictures, and `doors/`, the arch pictures from a Sahel and East Africa version of the Haramain section, and `makkah-clock/`, the code for a clock and qiblah dial that sat beside the Haramain heading), `tawaf-source-1080x1920.mp4` (the full video the arch's clip was cut from), the two films with their series labels, `green-sides/` (before the blurred sides) and the courtyards clip and picture before they were made smaller |
+| `originals/` | Earlier versions, not used by the page: `unused/` (files no longer on the page: the courtyards and Maghrib clips, an earlier Madinah photo, the Lamu and Swahili-door pictures, `doors/`, the arch pictures from a Sahel and East Africa version of the Haramain section, `makkah-clock/`, the code for a clock and qiblah dial that sat beside the Haramain heading, and `mizan-africa-map.svg`, the map of Africa with story pins that stood above the climate stories), `tawaf-source-1080x1920.mp4` (the full video the arch's clip was cut from), the two films with their series labels, `green-sides/` (before the blurred sides) and the courtyards clip and picture before they were made smaller |
 
 ## Photos
 
-- `assets/mizan/home.jpg` and `hero.jpg` are stand-ins cropped from the Djenné story pages (`assets/masajid/djenne-1.jpg` and `djenne-4.jpg`), until the Mizan photos arrive.
+- `assets/mizan/home.jpg` and `hero.jpg` are stand-ins from Wikimedia Commons until the Mizan photos arrive, and must keep their credits while they are on the page: `home.jpg` is [Tuareg women's donkey caravan, Algerian Sahara](https://commons.wikimedia.org/wiki/File:Eselkarawane_von_Targia-Frauen,_algerische_Sahara.tif) by Heribertus2 (CC BY-SA 4.0, cropped; credited on the band) and `hero.jpg` is [Camel herd grazing in the green plains of Ba'adweyn](https://commons.wikimedia.org/wiki/File:Camel_herd_grazing_in_the_green_plains_of_Ba%27adweyn,_Mudug_Region_%E2%80%93_May_2025.png) by Omar Gadood (CC BY-SA 4.0; credited at the foot of the Mizan page).
 - `assets/makkah-sunset.jpg` (Makkah at sunset, behind the opening; it used to sit under the verse, which now stands by itself) was supplied as a WhatsApp image. It has no caption on the page; if it needs a photographer's credit, add one in `index.html`.
 - `assets/masajid/addis-dome.jpg` and `addis-shelves.jpg` (inside a masjid in Merkato, Addis Ababa) were supplied as WhatsApp images. If they need a photographer's credit, add one under the photos in `index.html`.
 - All the films are Isnad Media's own.
