@@ -98,14 +98,16 @@ Mizan (ميزان, "balance") is Isnad's climate theme. It covers all of Africa,
 | About us | The paragraph "Mizan: faith and climate", under Our name | `name__more` in `index.html` |
 | Home page | A deep green band with one photo, below From the Haramain, with the button **Explore climate stories** | `<section class="mizan-band">` in `index.html` |
 | The menu | **Mizan**, between Featured stories and Contact, on every page | `<nav class="site-nav">` |
-| Its own page | `isnadmedia.org/mizan`, in seven blocks: the opening, At a glance, Why this matters, Our climate stories (story cards), How we work, Our reach, Work with us | `mizan/index.html` |
+| Its own page | `isnadmedia.org/mizan`, in eight blocks: the opening, At a glance, the film, Why this matters, Our climate stories (story cards), How we work, Our reach, Work with us | `mizan/index.html` |
 
-The name is always shown with its Arabic and its subtitle, Climate Stories from Muslim Africa. The styles are under `mizan` in `css/styles.css`, and the page's script (the menu and the words rising in) is `js/mizan.js`.
+The name is always shown with its Arabic and its subtitle, Climate Stories from Muslim Africa.
+
+**The film.** Under At a glance, **Watch the film** plays the Mizan film (`assets/mizan/mizan-film.mp4`, 1024×576, 44 seconds, with sound), with its title card as the cover (`mizan-film.jpg`, the same picture as the home page band). It plays only when tapped. To change the film, replace both files, and if you keep their names, add or raise a `?v=` number after each in `mizan/index.html` (see "Data and caching"). The styles are under `mizan` in `css/styles.css`, and the page's script (the menu and the words rising in) is `js/mizan.js`.
 
 **Still to come from Isnad.** These show on the page in a dashed gold box, so they can't be missed (search the code for `tbc`):
 
 - **The opening photo.** The home page band shows the title card of our Mizan film (`assets/mizan/home.jpg`, 1280×720). The opening of the Mizan page still uses a stand-in from Wikimedia Commons until its photo arrives (see "Photos" below): a camel herd on the green plains of Ba'adweyn, Somalia, after the rains (`assets/mizan/hero.jpg`, 2560 wide for sharp screens, with `hero-md.jpg`, 1920 wide, and `hero-phone.jpg`, an upright 1080×1800 crop so phones get a sharp picture without loading the wide one). Replace each file with the new photo, keeping its name (make all three sizes from the largest copy of the photo you have), and remove "Opening photo" at the foot of `mizan/index.html`. Use real people from our footage, mixing regions so no single country dominates, and a photo with no words on it, since the page's own title sits over it. For a short muted loop instead of a photo, there is a ready line in a comment above it in `mizan/index.html`. To change the band's photo, replace `home.jpg` and change its description (`alt`) and size in `index.html`.
-- **Total views** in Our reach. Replace `<span class="reach__num tbc">[Number]</span>` with `<span class="reach__num">125K</span>`, for example. The followers figure beside it (3.2K, counted on 9 December 2026) needs changing by hand as the accounts grow; the count for each account is in a comment above Our reach in `mizan/index.html`.
+- **The exact total views** in Our reach. It shows 84K+ for now, counted on 9 December 2026 from the public pages: TikTok's latest 10 videos and YouTube, without TikTok's 9 older videos or Instagram, which only show their views to the account. For the exact figure, add up the views in TikTok Studio, Instagram's dashboard and YouTube Studio, and change `84K+` in `mizan/index.html`. The followers figure beside it (3.5K) also needs changing by hand as the accounts grow; the count for each account is in a comment above Our reach.
 - **The title of the third story.** Replace `<span class="tbc">[Title to come]</span>` with the title.
 - **The places** of The Imam Who Plants Trees and the third story, for their tags.
 - **A partnership email**, if it should differ from info@isnadmedia.org. For now **Get in touch** goes to Contact on the home page.
@@ -263,14 +265,14 @@ and add `data-preview="assets/video/previews/NAME.mp4"` to the film's `<button c
 | `assets/` | Logo, icons, the link-preview picture and photos |
 | `assets/video/` | The films and their cover images |
 | `assets/masajid/` | The eight pages of the Djenné story in Masajid of Africa |
-| `assets/mizan/` | The Mizan photos (the opening of the Mizan page is still a stand-in from Wikimedia Commons) |
+| `assets/mizan/` | The Mizan photos and film (the opening of the Mizan page is still a stand-in from Wikimedia Commons) |
 | `serve.py` | Local preview server |
 | `_headers`, `.htaccess` | How long visitors' browsers keep each file (see "Data and caching") |
 | `originals/` | Earlier versions, not used by the page: `unused/` (files no longer on the page: the courtyards and Maghrib clips, an earlier Madinah photo, the Lamu and Swahili-door pictures, `doors/`, the arch pictures from a Sahel and East Africa version of the Haramain section, `makkah-clock/`, the code for a clock and qiblah dial that sat beside the Haramain heading, and `mizan-africa-map.svg`, the map of Africa with story pins that stood above the climate stories), `tawaf-source-1080x1920.mp4` (the full video the arch's clip was cut from), the two films with their series labels, `green-sides/` (before the blurred sides) and the courtyards clip and picture before they were made smaller |
 
 ## Photos
 
-- `assets/mizan/home.jpg` (the Mizan band on the home page) is the title card of Isnad Media's Mizan film, supplied as a WhatsApp image.
+- `assets/mizan/home.jpg` (the Mizan band on the home page) and `mizan-film.jpg` (the film's cover) are the title card of Isnad Media's Mizan film, supplied as a WhatsApp image, like the film itself.
 - `assets/mizan/hero.jpg` is a stand-in from Wikimedia Commons until the Mizan photo arrives, and must keep its credit while it is on the page: [Camel herd grazing in the green plains of Ba'adweyn](https://commons.wikimedia.org/wiki/File:Camel_herd_grazing_in_the_green_plains_of_Ba%27adweyn,_Mudug_Region_%E2%80%93_May_2025.png) by Omar Gadood (CC BY-SA 4.0; credited at the foot of the Mizan page).
 - `assets/makkah-sunset.jpg` (Makkah at sunset, behind the opening; it used to sit under the verse, which now stands by itself) was supplied as a WhatsApp image. It has no caption on the page; if it needs a photographer's credit, add one in `index.html`.
 - `assets/masajid/addis-dome.jpg` and `addis-shelves.jpg` (inside a masjid in Merkato, Addis Ababa) were supplied as WhatsApp images. If they need a photographer's credit, add one under the photos in `index.html`.

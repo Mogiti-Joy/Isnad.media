@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
 <link rel="preload" as="image" href="../assets/mizan/hero-phone.jpg" media="(max-width: 760px)">
 <link rel="preload" as="image" imagesrcset="../assets/mizan/hero-md.jpg 1920w, ../assets/mizan/hero.jpg 2560w" imagesizes="100vw" media="(min-width: 761px)">
-<link rel="stylesheet" href="../css/styles.css?v=92">
+<link rel="stylesheet" href="../css/styles.css?v=93">
 </head>
 <body>
 
@@ -112,7 +112,19 @@
   </div>
 </section>
 
-<!-- 3. Why this matters -->
+<!-- 3. The Mizan film: assets/mizan/mizan-film.mp4, with its title card as the cover (mizan-film.jpg). It plays only when tapped, with sound. -->
+<section class="section" id="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <header class="section__head section__head--center">
+      <h2 class="eyebrow" id="film-title"><span>Watch the film</span><span class="eyebrow__ar" lang="ar" dir="rtl">شاهد الفيلم</span></h2>
+    </header>
+    <div class="mizan-film">
+      <video src="../assets/mizan/mizan-film.mp4" poster="../assets/mizan/mizan-film.jpg" controls playsinline preload="none" aria-label="Mizan: Climate Stories from Muslim Africa, the film"></video>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Why this matters -->
 <section class="section" aria-labelledby="why-title">
   <div class="wrap why">
     <div class="why__marks" aria-hidden="true">
@@ -128,7 +140,7 @@
   </div>
 </section>
 
-<!-- 4. Our climate stories: a card for each story.
+<!-- 5. Our climate stories: a card for each story.
      To release a story, see "Mizan" in README.md. -->
 <section class="section" id="stories" aria-labelledby="stories-title">
   <div class="wrap">
@@ -160,7 +172,7 @@
   </div>
 </section>
 
-<!-- 5. How we work -->
+<!-- 6. How we work -->
 <section class="section section--deep" aria-labelledby="how-title">
   <div class="wrap">
     <header class="section__head">
@@ -175,22 +187,24 @@
   </div>
 </section>
 
-<!-- 6. Our reach: change the numbers as we grow. The [Number] box is waiting for Isnad's total views.
-     Followers on 9 December 2026: TikTok 3,234, Instagram 5, YouTube 2. -->
+<!-- 7. Our reach: change the numbers as we grow. Counted on 9 December 2026:
+     Followers: TikTok 3,455, Instagram 5, YouTube 2.
+     Views: TikTok 84,625 on its latest 10 videos (the 9 older ones can't be seen without signing in), YouTube 122, Instagram not shown publicly.
+     So the views figure is a floor, hence the +. For the exact total, add up the views in TikTok Studio, Instagram's dashboard and YouTube Studio. -->
 <section class="section" aria-labelledby="reach-title">
   <div class="wrap">
     <header class="section__head section__head--center">
       <h2 class="eyebrow" id="reach-title"><span>Our reach</span><span class="eyebrow__ar" lang="ar" dir="rtl">مدى وصولنا</span></h2>
     </header>
     <ul class="reach">
-      <li><span class="reach__num tbc">[Number]</span><span class="reach__label">total views across platforms</span></li>
-      <li><span class="reach__num">3.2K</span><span class="reach__label">followers across TikTok, Instagram and YouTube</span></li>
+      <li><span class="reach__num">84K+</span><span class="reach__label">total views across platforms</span></li>
+      <li><span class="reach__num">3.5K</span><span class="reach__label">followers across TikTok, Instagram and YouTube</span></li>
       <li><span class="reach__num">20.7K</span><span class="reach__label">views on a single story in its first day</span></li>
     </ul>
   </div>
 </section>
 
-<!-- 7. Work with us -->
+<!-- 8. Work with us -->
 <section class="section contact-section" id="work-with-us" aria-labelledby="partner-title">
   <div class="wrap">
     <div class="partner">
