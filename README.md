@@ -146,7 +146,7 @@ Tapping an arch turns its frame gold and opens a shelf of its videos below the s
 | Scholars of the Sahel | The six Scholars of Mali films with Thierno Hady Thiam: Why Timbuktu is more famous abroad than at home, How Islam crossed the Sahara, From teacher to student, Islam’s first command, Who’s reading the manuscripts?, How Islam in West Africa has changed |
 | Faces of the Ummah | The recitation at the next table (also under From the Haramain), How Islam in West Africa has changed (also under Scholars of the Sahel), A night in Djibouti |
 | African Muslim History | Five of the Scholars of Mali films (the sixth is under Faces of the Ummah), Uganda National Mosque |
-| Reminders | Jumuʿah |
+| Reminders | Jumuʿah, Never say “uff” to your parents (Al-Isrāʾ 17:23–24, recited by Sheikh Abdul Wadood Haneef) |
 
 To add an arch, copy an `<li class="arcade__bay">` block in the strip, add a `<div class="shelf">` to match, and add one more `<span class="strip__dot">` to the row under the strip.
 
@@ -235,7 +235,7 @@ The page is built so visitors download as little as possible:
 
 - **The Ṭawāf arch** in "What we’re about" plays a 2 MB, 6.5-second looping clip, cut to the arch's shape. It is the only video that plays without a tap, and only while it is on screen.
 - **Previews on the shelves** play 8-second, silent, small copies from `assets/video/previews/` (about 200 KB each), not the films themselves.
-- **The films** are 720p, 4–17 MB each (A night in Djibouti is 464p, as it was filmed), and are only downloaded when someone presses play. The Mali films' 1080p originals are in `Downloads/REPORTAGE_Horizontal` if you ever want them back.
+- **The films** are 720p, 4–17 MB each (A night in Djibouti is 464p, as it was filmed), and are only downloaded when someone presses play. The Mali films' 1080p originals are in `Downloads/REPORTAGE_Horizontal` if you ever want them back. Three of them are later cuts with the Scholars of the Sahel title card beside the footage: How Islam crossed the Sahara (“How Islam Came to Mali”, 1:03, from `Downloads/isnad_how_islam_came_to_mali_youtube.mp4`), Who’s reading the manuscripts? (“Timbuktu’s Manuscripts”, 0:41, from `isnad_timbuktu_manuscripts_youtube.mp4`) and How Islam in West Africa has changed (“Old School vs New School”, 0:52, from `isnad_old_school_new_school_youtube.mp4`). Their first cuts and previews are in `originals/unused/mali-first-cuts/`. Never say “uff” to your parents, under Reminders, is upright (1080×1920, 2.6 MB) and kept as received; its card picture and preview have blurred sides like the Haramain films.
 - **Pictures** on the cards, shelves and arches are small copies (`-sm.jpg`); the full-size ones load only when opened.
 - **Visitors who turn on data saving** on their phone get no moving pictures until they press play.
 - **Returning visitors** reuse what they already have. `_headers` (Netlify, Cloudflare Pages) and `.htaccess` (Apache hosting such as cPanel) tell browsers to keep the CSS and JavaScript for a year and pictures and videos for 30 days, and to always check the page itself for changes. GitHub Pages ignores both files and keeps everything for 10 minutes.
@@ -270,7 +270,7 @@ and add `data-preview="assets/video/previews/NAME.mp4"` to the film's `<button c
 | `assets/mizan/` | The Mizan photos and film (the opening of the Mizan page is still a stand-in from Wikimedia Commons) |
 | `serve.py` | Local preview server |
 | `_headers`, `.htaccess` | How long visitors' browsers keep each file (see "Data and caching") |
-| `originals/` | Earlier versions, not used by the page: `unused/` (files no longer on the page: the courtyards and Maghrib clips, an earlier Madinah photo, the Lamu and Swahili-door pictures, `doors/`, the arch pictures from a Sahel and East Africa version of the Haramain section, `makkah-clock/`, the code for a clock and qiblah dial that sat beside the Haramain heading, and `mizan-africa-map.svg`, the map of Africa with story pins that stood above the climate stories), `tawaf-source-1080x1920.mp4` (the full video the arch's clip was cut from), the two films with their series labels, `green-sides/` (before the blurred sides) and the courtyards clip and picture before they were made smaller |
+| `originals/` | Earlier versions, not used by the page: `unused/` (files no longer on the page: the courtyards and Maghrib clips, an earlier Madinah photo, the Lamu and Swahili-door pictures, `doors/`, the arch pictures from a Sahel and East Africa version of the Haramain section, `makkah-clock/`, `mali-first-cuts/` (the first cuts of three Scholars of Mali films), the code for a clock and qiblah dial that sat beside the Haramain heading, and `mizan-africa-map.svg`, the map of Africa with story pins that stood above the climate stories), `tawaf-source-1080x1920.mp4` (the full video the arch's clip was cut from), the two films with their series labels, `green-sides/` (before the blurred sides) and the courtyards clip and picture before they were made smaller |
 
 ## Photos
 
