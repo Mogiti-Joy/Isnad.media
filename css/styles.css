@@ -1174,10 +1174,6 @@ html:not(.js-reveal) .ayah__en .gold { background-size: 100% 1.5px; }
 
 .name__word { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .name__say { display: grid; justify-items: start; gap: 4px; }
-/* the entry's number in an eight-pointed star, the mark of a printed muṣḥaf */
-.name__num { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 4px; }
-.name__num svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--gold-tint); stroke: var(--gold); stroke-width: 1.5; }
-.name__num b { position: relative; font-family: var(--font-kufi); font-size: 1.05rem; font-weight: 500; line-height: 1; color: var(--gold-text); }
 .name__latin { font-family: var(--font-display); font-style: italic; font-size: clamp(2.1rem, 1.5rem + 1.8vw, 3.1rem); line-height: 1; color: var(--green); }
 .name__gram, .name__label { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); }
 .name__ar { padding-inline: 4px; font-family: var(--font-kufi); font-weight: 700; font-size: clamp(3.2rem, 1.9rem + 3.6vw, 5rem); line-height: 1.05; color: var(--gold); }
@@ -1218,10 +1214,9 @@ html:not(.js-reveal) .ayah__en .gold { background-size: 100% 1.5px; }
 
 .name__line { grid-column: 1 / -1; width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--gold); }
 
-/* as each entry comes on screen: its number turns into place, the Arabic word writes itself from right to left,
+/* as each entry comes on screen: the Arabic word writes itself from right to left,
    the line under it is drawn (or, under mīzān, rocks and comes to rest level), the root letters drop in, then the words rise */
 .js-reveal .name__mid::after { transform: scaleY(0); }
-.js-reveal .name__num { opacity: 0; transform: rotate(-90deg) scale(.6); }
 .js-reveal .name__ar { clip-path: inset(-30% -6% -40% 100%); }
 .js-reveal .name__rule--pen { transform: scaleX(0); }
 .js-reveal .name__rule--beam { opacity: 0; }
@@ -1229,7 +1224,6 @@ html:not(.js-reveal) .ayah__en .gold { background-size: 100% 1.5px; }
 .js-reveal .name__means, .js-reveal .name__gloss, .js-reveal .name__entry h2, .js-reveal .name__entry h3, .js-reveal .name__entry > p:last-child { opacity: 0; transform: translateY(12px); }
 
 .name__mid.is-seen::after { transform: none; transition: transform 1.6s cubic-bezier(.3, .6, .2, 1) .2s; }
-.is-seen .name__num { opacity: 1; transform: none; transition: opacity .5s var(--d0), transform .9s cubic-bezier(.2, .7, .2, 1) var(--d0); }
 .is-seen .name__ar { clip-path: inset(-30% -6% -40% 0); transition: clip-path 1.5s cubic-bezier(.55, .1, .35, 1) calc(var(--d0) + .2s); }
 .is-seen .name__rule--pen { transform: none; transition: transform 1s cubic-bezier(.5, 0, .3, 1) calc(var(--d0) + 1.3s); }
 .is-seen .name__rule--beam { opacity: 1; transition: opacity .4s calc(var(--d0) + 1.3s); animation: name-settle 2.6s cubic-bezier(.3, .6, .2, 1) calc(var(--d0) + 1.3s) both; }
