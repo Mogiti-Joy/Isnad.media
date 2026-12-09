@@ -43,7 +43,7 @@
   // Without the script, or with reduced motion, everything simply shows.
   if (!reduceMotion.matches) {
     document.documentElement.classList.add('js-reveal');
-    const rising = $$('.glance, .why__marks, .why__text, .climate-card, .service, .reach li, .partner, .climate-story__text');
+    const rising = $$('.glance, .climate-card, .service, .reach li, .partner, .climate-story__text');
     for (const el of rising) {
       el.classList.add('reveal');
       // cards in the same row follow one another
