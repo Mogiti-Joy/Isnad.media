@@ -66,7 +66,7 @@ The page is designed as an isnad: one link after another, from the opening to yo
 - **The page itself** is a pale sage green (`--bg` at the top of `css/styles.css`), with cards and form fields in white (`--surface`) so they stand out.
 - **The green** is very dark: `--green-deep` (`#06241A`) for the bands and the footer, and `--green` (`#0A3023`) for headings, buttons and the arch frames. Both are at the top of `css/styles.css`.
 - **Headings** are set in Bodoni Moda, from Google Fonts.
-- **Every section label** has two chain links before it, like the links in the logo. The second slides in and locks onto the first as the section comes on screen, and the words and cards rise in after it.
+- **Every section's** words and cards rise in as the section comes on screen.
 - **A gold line** under the bar at the top fills from left to right as the page is read.
 - **Our expertise and the footer** are deep green bands, with the muṣḥaf's star-and-cross pattern faint at the edges of Our expertise and the logo's arch and chain large and faint in the corner of the footer. To make another section green, add `section--deep` to its `class`.
 - **The prayer times** carry each prayer's colour from the live map along their top edge.

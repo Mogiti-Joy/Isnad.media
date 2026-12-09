@@ -501,7 +501,7 @@
   addEventListener('resize', queueRead);
   read();
 
-  // Each section's label locks its chain link and its words rise in as it comes on screen.
+  // Each section's words rise in as it comes on screen.
   // Without the script, or with reduced motion, everything simply shows.
   if (!reduceMotion.matches) {
     document.documentElement.classList.add('js-reveal');
@@ -519,7 +519,7 @@
         seen.unobserve(e.target);
       }
     }, { rootMargin: '0px 0px -8% 0px' });
-    for (const el of [...rising, ...$$('.eyebrow, .ayah')]) seen.observe(el);
+    for (const el of [...rising, ...$$('.ayah')]) seen.observe(el);
   }
 
   /* ---------- the arch strip: each arch opens its shelf of videos ---------- */

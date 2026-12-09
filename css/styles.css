@@ -190,21 +190,6 @@ main:focus { outline: none; }  /* the skip link lands here; the page itself need
   text-transform: uppercase;
   color: var(--gold-text);
 }
-/* two links of the logo's chain before each label; the second locks onto the first as the section comes on screen */
-.eyebrow::before,
-.eyebrow::after {
-  content: "";
-  order: -2;
-  width: 18px;
-  height: 10px;
-  flex: none;
-  border: 2px solid var(--gold);
-  border-radius: 999px;
-}
-.eyebrow::after { order: -1; margin-left: -24px; transition: transform .8s cubic-bezier(.2, .7, .2, 1) .2s, opacity .5s .2s; }
-.js-reveal .eyebrow:not(.is-seen)::after { opacity: 0; transform: translateX(14px); }
-.eyebrow--hero::before,
-.eyebrow--hero::after { display: none; }  /* the lamp's chain hangs just above it */
 .eyebrow__ar {
   font-family: var(--font-kufi);
   font-size: 1.125rem;
@@ -633,8 +618,6 @@ main > .hero:first-child { margin-top: calc(-1 * var(--header-h) - 1px); padding
 .section--deep h2,
 .section--deep h3 { color: var(--white); }
 .section--deep .eyebrow { color: var(--gold-light); }
-.section--deep .eyebrow::before,
-.section--deep .eyebrow::after { border-color: var(--gold-light); }
 .section--deep .eyebrow__ar { color: var(--white); }
 .section--deep .btn--primary { background: var(--gold-light); color: var(--green-deep); }
 .section--deep .btn--primary:hover { background: #E4C778; }
@@ -1539,8 +1522,6 @@ html:not(.js-reveal) .ayah__en .gold { background-size: 100% 1.5px; }
 
 /* on the deep green and over photos, the labels are gold and the words white, as in Our expertise */
 .mizan-band .eyebrow { color: var(--gold-light); }
-.mizan-band .eyebrow::before,
-.mizan-band .eyebrow::after { border-color: var(--gold-light); }
 .mizan-band .eyebrow__ar { color: var(--white); }
 .mizan-band .btn--primary { background: var(--gold-light); color: var(--green-deep); }
 .mizan-band .btn--primary:hover { background: #E4C778; }
