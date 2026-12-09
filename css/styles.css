@@ -1663,17 +1663,6 @@ main > .mizan-hero:first-child { margin-top: calc(-1 * var(--header-h) - 1px); p
 .glance dd { margin: 0; color: var(--muted); }
 @media (max-width: 640px) { .glance__row { grid-template-columns: minmax(0, 1fr); } }
 
-/* the Mizan film: wide, as wide as At a glance above it, played with its sound */
-.mizan-film {
-  max-width: 1000px;
-  margin-inline: auto;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--green-deep);
-}
-.mizan-film video { display: block; width: 100%; height: 100%; object-fit: contain; }
-
 /* why this matters: the two words the story rests on, large, beside the words */
 .why {
   display: grid;
@@ -1710,6 +1699,8 @@ main > .mizan-hero:first-child { margin-top: calc(-1 * var(--header-h) - 1px); p
 .climate-card__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
 .climate-card:has(a:hover) .climate-card__thumb { box-shadow: 0 0 0 2px var(--green), 0 14px 30px rgba(17, 77, 58, .16); }
 .climate-card:has(a:hover) .climate-card__thumb img { transform: scale(1.04); }
+/* a card can play a wide film in place of its picture, whole, in the middle of the frame */
+.climate-card__thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .climate-card__mark { --mark-arch: rgba(214, 182, 92, .55); --mark-chain: var(--gold-light); width: 26%; height: auto; aspect-ratio: 272 / 362; }
 .climate-card__status {
   position: absolute;
@@ -1741,6 +1732,10 @@ main > .mizan-hero:first-child { margin-top: calc(-1 * var(--header-h) - 1px); p
   .climate-card > .climate-card__thumb { grid-column: 1; grid-row: 1 / span 5; align-self: start; margin: 0; }
   .climate-card__status { left: 50%; bottom: 8px; padding: 3px 8px; font-size: .5625rem; letter-spacing: .1em; white-space: nowrap; transform: translateX(-50%); }
   .climate-card__title { font-size: 1.3rem; }
+  /* a card with a film shows it full width above the words, big enough to watch */
+  .climate-card--film { grid-template-columns: minmax(0, 1fr); }
+  .climate-card--film > * { grid-column: 1; }
+  .climate-card--film > .climate-card__thumb { grid-row: auto; aspect-ratio: 16 / 9; margin-bottom: 8px; }
 }
 
 /* a [placeholder] waiting for Isnad's words or numbers: dashed in gold, so it can't be missed before going live */

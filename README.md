@@ -98,11 +98,11 @@ Mizan (ميزان, "balance") is Isnad's climate theme. It covers all of Africa,
 | About us | The paragraph "Mizan: faith and climate", under Our name | `name__more` in `index.html` |
 | Home page | A deep green band with one photo, below From the Haramain, with the button **Explore climate stories** | `<section class="mizan-band">` in `index.html` |
 | The menu | **Mizan**, between Featured stories and Contact, on every page | `<nav class="site-nav">` |
-| Its own page | `isnadmedia.org/mizan`, in eight blocks: the opening, At a glance, the film, Why this matters, Our climate stories (story cards), How we work, Our reach, Work with us | `mizan/index.html` |
+| Its own page | `isnadmedia.org/mizan`, in seven blocks: the opening, At a glance, Why this matters, Our climate stories (story cards), How we work, Our reach, Work with us | `mizan/index.html` |
 
-The name is always shown with its Arabic and its subtitle, Climate Stories from Muslim Africa.
+The name is always shown with its Arabic and its subtitle, Climate Stories from Muslim Africa. The styles are under `mizan` in `css/styles.css`, and the page's script (the menu and the words rising in) is `js/mizan.js`.
 
-**The film.** Under At a glance, **Watch the film** plays the Mizan film (`assets/mizan/mizan-film.mp4`, 1024×576, 44 seconds, with sound), with its title card as the cover (`mizan-film.jpg`, the same picture as the home page band). It plays only when tapped. To change the film, replace both files, and if you keep their names, add or raise a `?v=` number after each in `mizan/index.html` (see "Data and caching"). The styles are under `mizan` in `css/styles.css`, and the page's script (the menu and the words rising in) is `js/mizan.js`.
+**The film.** The first story card, Fasting Where Water Is Gold, plays the Mizan film (`assets/mizan/mizan-film.mp4`, 1024×576, 44 seconds, with sound) in place of its picture, with its title card as the cover (`mizan-film.jpg`, the same picture as the home page band). It plays only when tapped. The film is wide, so on computers it sits whole in the middle of the upright card, and on phones that card shows it full width above its words (`climate-card--film` in `css/styles.css`). To change the film, replace both files, and if you keep their names, add or raise a `?v=` number after each in `mizan/index.html` (see "Data and caching").
 
 **Still to come from Isnad.** These show on the page in a dashed gold box, so they can't be missed (search the code for `tbc`):
 
@@ -112,7 +112,7 @@ The name is always shown with its Arabic and its subtitle, Climate Stories from 
 - **The places** of The Imam Who Plants Trees and the third story, for their tags.
 - **A partnership email**, if it should differ from info@isnadmedia.org. For now **Get in touch** goes to Contact on the home page.
 
-**The story cards.** Each story uses the same card: a picture, the place in capitals, the title, a one-line hook (under 20 words) and, once it is out, a Watch link. The three first stories are marked Coming soon. To release a story:
+**The story cards.** Each story uses the same card: a picture, the place in capitals, the title, a one-line hook (under 20 words) and, once it is out, a Watch link. The first card plays the Mizan film (see "The film" above); the other two are marked Coming soon. To release a story:
 
 1. Make its page: copy `mizan/story-template.html` to `mizan/STORY-NAME.html` (for example `fasting-where-water-is-gold.html`), fill in everything in [brackets] (the film, two or three short paragraphs, one key fact with its source, the people in the story and the Watch link), and delete the `robots` line at the top, which keeps the template out of search engines. Put the film and its cover in `assets/mizan/stories/` (`STORY-NAME.mp4` and `STORY-NAME.jpg`). For a wide film rather than an upright one, add `climate-story--wide` to `<article class="climate-story">`.
 2. Change its card in `mizan/index.html`: put a picture in place of the logo and Coming soon, make the title a link to the page, and add the Watch link:
