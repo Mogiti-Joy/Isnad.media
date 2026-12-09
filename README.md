@@ -87,7 +87,9 @@ The site was checked on every common size, from the 280px outer screen of the fi
 
 ## Our name
 
-The "Our name" section comes straight after the opening, so it is the first thing people reach when they scroll. It explains the name, and under it "Mizan: faith and climate" introduces the climate theme (the `<div class="name__more">` block in `index.html`; see "Mizan" below).
+The "Our name" section comes straight after the opening, so it is the first thing people reach when they scroll. It sets two words side by side like entries in a dictionary: *isnād*, our name ("Named after the science of trust"), and *mīzān*, the climate theme ("Mizan: faith and climate"; see "Mizan" below). Each entry has its number in an eight-pointed star, the word as it is said and in Arabic, its three root letters with what the root means, a short definition, then the heading and text. It is the `<div class="name">` block in `index.html`, one `<article class="name__entry">` for each word.
+
+As each entry comes on screen, the Arabic word writes itself from right to left, the line under it is drawn (under *mīzān* it is a balance that rocks and comes to rest level), the root letters drop in one by one, then the words rise. Hovering over a root letter lights it in gold. Visitors who have asked for reduced motion see it all in place. The styles and the timings are under `our name` in `css/styles.css`.
 
 ## Mizan: Climate Stories from Muslim Africa
 

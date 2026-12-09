@@ -505,7 +505,7 @@
   // Without the script, or with reduced motion, everything simply shows.
   if (!reduceMotion.matches) {
     document.documentElement.classList.add('js-reveal');
-    const rising = $$('.section__head, .name__mark, .name__head, .name__more, .mizan-band__copy, .atlas__head, .countdown, .prayers, .service, .also__item, .talk');
+    const rising = $$('.section__head, .mizan-band__copy, .atlas__head, .countdown, .prayers, .service, .also__item, .talk');
     for (const el of rising) {
       el.classList.add('reveal');
       // cards in the same row follow one another
@@ -519,7 +519,8 @@
         seen.unobserve(e.target);
       }
     }, { rootMargin: '0px 0px -8% 0px' });
-    for (const el of [...rising, ...$$('.ayah')]) seen.observe(el);
+    // the two words in Our name play their own entrance (see "our name" in css/styles.css)
+    for (const el of [...rising, ...$$('.ayah, .name__entry, .name__mid')]) seen.observe(el);
   }
 
   /* ---------- the arch strip: each arch opens its shelf of videos ---------- */

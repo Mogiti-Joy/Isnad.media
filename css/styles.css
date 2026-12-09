@@ -1162,53 +1162,93 @@ html:not(.js-reveal) .ayah__en .gold { background-size: 100% 1.5px; }
 
 /* ---------- our name ---------- */
 
-.name {
+/* two words, set like entries in a dictionary: isnād, our name, and mīzān, the climate theme */
+.name { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); gap: clamp(28px, 4vw, 56px) clamp(24px, 4.5vw, 64px); }
+.name__entry { --d0: .1s; display: grid; align-content: start; gap: 14px; }
+.name__entry + .name__mid + .name__entry { --d0: .7s; }  /* the second entry follows the first */
+
+/* between the two entries, a line let down from a small balance point */
+.name__mid { position: relative; display: grid; justify-items: center; }
+.name__mid::before { content: ""; width: 12px; height: 12px; margin-top: 4px; background: var(--gold); transform: rotate(45deg); }
+.name__mid::after { content: ""; position: absolute; top: 22px; bottom: 0; left: 50%; width: 1px; background: linear-gradient(var(--gold) 80%, transparent); transform-origin: top; }
+
+.name__word { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.name__say { display: grid; justify-items: start; gap: 4px; }
+/* the entry's number in an eight-pointed star, the mark of a printed muṣḥaf */
+.name__num { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 4px; }
+.name__num svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--gold-tint); stroke: var(--gold); stroke-width: 1.5; }
+.name__num b { position: relative; font-family: var(--font-kufi); font-size: 1.05rem; font-weight: 500; line-height: 1; color: var(--gold-text); }
+.name__latin { font-family: var(--font-display); font-style: italic; font-size: clamp(2.1rem, 1.5rem + 1.8vw, 3.1rem); line-height: 1; color: var(--green); }
+.name__gram, .name__label { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); }
+.name__ar { padding-inline: 4px; font-family: var(--font-kufi); font-weight: 700; font-size: clamp(3.2rem, 1.9rem + 3.6vw, 5rem); line-height: 1.05; color: var(--gold); }
+
+/* the line under each word acts out its meaning */
+.name__rule { position: relative; display: block; height: 1.5px; background: var(--gold); }
+/* isnād: a line handed on, drawn from right to left like the word above it */
+.name__rule--pen { transform-origin: right; }
+.name__rule--pen::before { content: ""; position: absolute; top: -3px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+/* mīzān: the beam of a balance, with its point in the middle, that comes to rest level */
+.name__rule--beam::before { content: ""; position: absolute; top: -5px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; background: var(--gold); transform: rotate(45deg); }
+
+/* the root: its three letters as tiles, then what the root means */
+.name__root { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.name__tiles { display: flex; gap: 6px; }
+.name__tiles span {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 56px) clamp(28px, 6vw, 96px);
-}
-/* the word itself, large, with its three root letters beneath */
-.name__mark { display: grid; justify-items: center; gap: 6px; }
-.name__ar {
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--gold);
+  border-radius: 8px;
+  background: var(--surface);
   font-family: var(--font-kufi);
-  font-weight: 700;
-  font-size: clamp(5rem, 2.5rem + 9vw, 9.5rem);
-  line-height: 1.15;
-  color: var(--gold);
-}
-.name__root {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .26em;
-  text-transform: uppercase;
-  color: var(--gold-text);
-}
-.name__root [lang="ar"] {
-  font-family: var(--font-kufi);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 500;
-  letter-spacing: 0;
-  word-spacing: .5em;
+  line-height: 1;
   color: var(--green);
+  transition: background-color .2s, color .2s, transform .2s;
 }
-.name__root [lang="ar"]::after { content: ""; display: inline-block; width: 28px; height: 1px; margin-right: 14px; vertical-align: middle; background: var(--gold); }
-.name__head { display: grid; gap: 14px; }
-.name__head > p:not(.eyebrow) { max-width: 60ch; color: var(--muted); }
-/* Mizan, the climate theme, under the name; the word stands beside both */
-.name__mark { grid-row: span 2; }
-.name__more { display: grid; gap: 10px; padding-top: 22px; border-top: 1px solid var(--line-gold); }
-.name__more h3 { font-size: 1.5rem; }
-.name__more p { max-width: 60ch; color: var(--muted); }
+.name__tiles span:hover { background: var(--gold); color: var(--white); transform: translateY(-2px); }
+.name__means { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--muted); }
+.name__means::before { content: "→"; margin-right: 10px; font-family: var(--font-body); font-style: normal; color: var(--gold); }
+
+.name__gloss { font-family: var(--font-display); font-style: italic; font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); line-height: 1.4; color: var(--green); }
+.name__entry h2, .name__entry h3 { margin-top: 10px; font-size: clamp(1.5rem, 1.25rem + .8vw, 1.9rem); line-height: 1.2; }
+.name__entry > p:last-child { max-width: 60ch; color: var(--muted); }
 
 .name__line { grid-column: 1 / -1; width: 100%; height: 0; margin: 0; border: 0; border-top: 1px solid var(--gold); }
 
-@media (max-width: 900px) {
+/* as each entry comes on screen: its number turns into place, the Arabic word writes itself from right to left,
+   the line under it is drawn (or, under mīzān, rocks and comes to rest level), the root letters drop in, then the words rise */
+.js-reveal .name__mid::after { transform: scaleY(0); }
+.js-reveal .name__num { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.js-reveal .name__ar { clip-path: inset(-30% -6% -40% 100%); }
+.js-reveal .name__rule--pen { transform: scaleX(0); }
+.js-reveal .name__rule--beam { opacity: 0; }
+.js-reveal .name__tiles span { opacity: 0; transform: translateY(-14px); }
+.js-reveal .name__means, .js-reveal .name__gloss, .js-reveal .name__entry h2, .js-reveal .name__entry h3, .js-reveal .name__entry > p:last-child { opacity: 0; transform: translateY(12px); }
+
+.name__mid.is-seen::after { transform: none; transition: transform 1.6s cubic-bezier(.3, .6, .2, 1) .2s; }
+.is-seen .name__num { opacity: 1; transform: none; transition: opacity .5s var(--d0), transform .9s cubic-bezier(.2, .7, .2, 1) var(--d0); }
+.is-seen .name__ar { clip-path: inset(-30% -6% -40% 0); transition: clip-path 1.5s cubic-bezier(.55, .1, .35, 1) calc(var(--d0) + .2s); }
+.is-seen .name__rule--pen { transform: none; transition: transform 1s cubic-bezier(.5, 0, .3, 1) calc(var(--d0) + 1.3s); }
+.is-seen .name__rule--beam { opacity: 1; transition: opacity .4s calc(var(--d0) + 1.3s); animation: name-settle 2.6s cubic-bezier(.3, .6, .2, 1) calc(var(--d0) + 1.3s) both; }
+.is-seen .name__tiles span { opacity: 1; transform: none; transition: opacity .4s, transform .6s cubic-bezier(.3, 1.5, .5, 1); }
+.is-seen .name__tiles span:nth-child(1) { transition-delay: calc(var(--d0) + 1.7s); }
+.is-seen .name__tiles span:nth-child(2) { transition-delay: calc(var(--d0) + 1.85s); }
+.is-seen .name__tiles span:nth-child(3) { transition-delay: calc(var(--d0) + 2s); }
+.is-seen .name__tiles span:hover { transition-delay: 0s; }
+.is-seen .name__means { opacity: 1; transform: none; transition: opacity .6s calc(var(--d0) + 2.3s), transform .6s calc(var(--d0) + 2.3s); }
+.name__entry.is-seen .name__gloss, .name__entry.is-seen h2, .name__entry.is-seen h3, .name__entry.is-seen > p:last-child { opacity: 1; transform: none; transition: opacity .8s calc(var(--d0) + 2.5s), transform .8s cubic-bezier(.2, .7, .2, 1) calc(var(--d0) + 2.5s); }
+@keyframes name-settle { 0% { rotate: -3.5deg; } 35% { rotate: 2deg; } 62% { rotate: -.8deg; } 82% { rotate: .3deg; } 100% { rotate: 0deg; } }
+
+/* phones: one entry above the other, with the balance point between them */
+@media (max-width: 760px) {
   .name { grid-template-columns: minmax(0, 1fr); }
-  .name__mark { grid-row: auto; justify-items: start; }
+  .name__mid { height: 14px; }
+  .name__mid::before { margin-top: 1px; }
+  .name__mid::after { top: 7px; bottom: auto; left: 0; right: 0; width: auto; height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent); transform-origin: center; }
+  .js-reveal .name__mid::after { transform: scaleX(0); }
 }
 
 /* ---------- masajid of africa: a photo story as a stack of pages, at the head of its shelf ---------- */
@@ -1790,6 +1830,7 @@ main > .mizan-hero:first-child { margin-top: calc(-1 * var(--header-h) - 1px); p
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: var(--fold-gap);
   }
+  .name__mid { display: none; }  /* the hinge stands between the two words */
   .climate-cards, .reach, .partner__points { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--fold-gap); }
   .glance { max-width: none; }
   .glance__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--fold-gap); }

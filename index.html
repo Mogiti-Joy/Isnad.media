@@ -39,9 +39,9 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
 <link rel="preload" as="image" href="assets/makkah-sunset.jpg">
-<link rel="stylesheet" href="css/styles.css?v=96">
+<link rel="stylesheet" href="css/styles.css?v=97">
 </head>
 <body>
 
@@ -144,21 +144,48 @@
 </section>
 
 <section class="section" id="our-name" aria-labelledby="name-title">
-  <div class="wrap name">
-    <div class="name__mark" aria-hidden="true">
-      <p class="name__ar" lang="ar" dir="rtl">إسناد</p>
-      <p class="name__root"><span lang="ar" dir="rtl">س ن د</span><span>Isnād</span></p>
-    </div>
-    <div class="name__head">
+  <!-- Two words, set like entries in a dictionary: our name, and Mizan, the climate theme (see "Our name" in README.md). -->
+  <div class="wrap">
+    <header class="section__head section__head--center">
       <p class="eyebrow"><span>Our name</span><span class="eyebrow__ar" lang="ar" dir="rtl">لماذا إسناد</span></p>
-      <h2 id="name-title">Named after the science of trust</h2>
-      <p>Isnād comes from an Arabic root meaning to lean on, or to support. In hadith scholarship it is the chain of people through whom a saying reached us. One narrator heard it from another, all the way back to the Prophet ﷺ.</p>
+    </header>
+    <div class="name">
+      <article class="name__entry">
+        <div class="name__word">
+          <div class="name__say">
+            <span class="name__num" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 9H31V31H9Z"/><path d="M20 4.4L35.6 20L20 35.6L4.4 20Z"/></svg><b>١</b></span>
+            <span class="name__latin">isnād</span>
+            <span class="name__gram">noun</span>
+          </div>
+          <p class="name__ar" lang="ar" dir="rtl">إسناد</p>
+        </div>
+        <span class="name__rule name__rule--pen" aria-hidden="true"></span>
+        <p class="name__root"><span class="name__label">Root</span><span class="name__tiles" lang="ar" dir="rtl"><span>س</span><span>ن</span><span>د</span></span><span class="name__means">to lean on, to support</span></p>
+        <p class="name__gloss">a support; the chain through which a saying is handed down</p>
+        <h2 id="name-title">Named after the science of trust</h2>
+        <p>Isnād comes from an Arabic root meaning to lean on, or to support. In hadith scholarship it is the chain of people through whom a saying reached us. One narrator heard it from another, all the way back to the Prophet ﷺ.</p>
+      </article>
+
+      <span class="name__mid" aria-hidden="true"></span>
+
+      <article class="name__entry">
+        <div class="name__word">
+          <div class="name__say">
+            <span class="name__num" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 9H31V31H9Z"/><path d="M20 4.4L35.6 20L20 35.6L4.4 20Z"/></svg><b>٢</b></span>
+            <span class="name__latin">mīzān</span>
+            <span class="name__gram">noun</span>
+          </div>
+          <p class="name__ar" lang="ar" dir="rtl">ميزان</p>
+        </div>
+        <span class="name__rule name__rule--beam" aria-hidden="true"></span>
+        <p class="name__root"><span class="name__label">Root</span><span class="name__tiles" lang="ar" dir="rtl"><span>و</span><span>ز</span><span>ن</span></span><span class="name__means">to weigh</span></p>
+        <p class="name__gloss">a balance; the scales on which things are weighed</p>
+        <h3>Mizan: faith and climate</h3>
+        <p>Faith shapes how millions of Africans understand land, water and stewardship. Across the continent, Muslim communities are living with drought, heat and rising seas, and responding with resilience rooted in their values. Isnad tells these climate stories through the voices of communities that mainstream climate communication rarely reaches: from the mosque, the market and the herders’ camp.</p>
+      </article>
+
+      <hr class="name__line">
     </div>
-    <div class="name__more">
-      <h3>Mizan: faith and climate</h3>
-      <p>Faith shapes how millions of Africans understand land, water and stewardship. Across the continent, Muslim communities are living with drought, heat and rising seas, and responding with resilience rooted in their values. Isnad tells these climate stories through the voices of communities that mainstream climate communication rarely reaches: from the mosque, the market and the herders’ camp.</p>
-    </div>
-    <hr class="name__line">
   </div>
 </section>
 
@@ -1067,6 +1094,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main.js?v=64"></script>
+<script src="js/main.js?v=65"></script>
 </body>
 </html>
