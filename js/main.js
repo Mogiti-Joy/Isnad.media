@@ -362,7 +362,7 @@
     el.addEventListener('click', () => {
       for (const thumb of $$('[data-preview]')) preview(thumb, false);
       const gallery = el.closest('[data-gallery]');
-      group = $$('[data-full]', gallery || document).filter(x => x.closest('[data-gallery]') === gallery);
+      group = $$('[data-full]', gallery || document).filter(x => x.closest('[data-gallery]') === gallery && !x.closest('[hidden]'));
       box.classList.toggle('is-single', group.length < 2);
       showPiece(group.indexOf(el));
       box.showModal();
@@ -451,12 +451,13 @@
 
   /* ---------- header: the section on screen is marked in the menu ---------- */
 
-  // A section without a link of its own counts as part of the one before it
-  // (What we're about marks About us, and Across Africa marks Prayer times).
+  // A section without a link of its own counts as part of the one before it (Across Africa marks Prayer times), or names its link in data-nav (Our series and Masajid of Africa mark Stories).
+  // A link to another page names its section in data-for (Mizan, for the Mizan band).
   const navLinks = $$('.site-nav a'), linkFor = new Map();
   let lastLink = null;
   for (const section of $$('main > section[id]')) {
-    lastLink = navLinks.find(a => a.hash === `#${section.id}`) || lastLink;
+    const key = section.dataset.nav || section.id;
+    lastLink = navLinks.find(a => (a.dataset.for || a.hash.slice(1)) === key) || lastLink;
     linkFor.set(section, lastLink);
   }
   const spy = new IntersectionObserver(entries => {
@@ -482,7 +483,7 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
   });
-  window.matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
   /* ---------- as the page is read ---------- */
 
@@ -505,12 +506,13 @@
   // Without the script, or with reduced motion, everything simply shows.
   if (!reduceMotion.matches) {
     document.documentElement.classList.add('js-reveal');
-    const rising = $$('.section__head, .mizan-band__copy, .atlas__head, .countdown, .prayers, .service, .also__item, .talk');
+    const rising = $$('.section__head, .mizan-band__copy, .atlas__head, .countdown, .prayers, .service, .talk, .reel__item, .film, .slate__film, .films__ask, .endorse, .reminder');
     for (const el of rising) {
       el.classList.add('reveal');
-      // cards in the same row follow one another
-      const row = [...el.parentElement.children].filter(c => c.matches('.service, .also__item'));
-      if (row.length > 1) el.style.setProperty('--d', `${(row.indexOf(el) % 3) * 0.1}s`);
+      // cards in the same row follow one another (five stories, three services), and the films still to come one below another
+      const row = [...el.parentElement.children].filter(c => c.matches('.service, .reel__item, .slate__film'));
+      const across = el.matches('.reel__item') ? 5 : el.matches('.slate__film') ? 4 : 3;
+      if (row.length > 1 && row.includes(el)) el.style.setProperty('--d', `${(row.indexOf(el) % across) * 0.1}s`);
     }
     const seen = new IntersectionObserver(entries => {
       for (const e of entries) {
@@ -525,7 +527,7 @@
 
   /* ---------- the arch strip: each arch opens its shelf of videos ---------- */
 
-  // One shelf open at a time in each strip; the Watch strip and the Haramain's each keep their own.
+  // One shelf open at a time in each strip.
   const shelfBtns = $$('[data-shelf]');
   for (const btn of shelfBtns) btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';
@@ -536,6 +538,29 @@
       shelf.hidden = !on;
       if (on) requestAnimationFrame(() => shelf.scrollIntoView({ block: 'nearest' }));
     }
+  });
+
+  // From the Haramain holds every film from Makkah and Madinah: the chips above its films show one group at a time,
+  // and the full view moves only through the films shown.
+  for (const chips of $$('[data-chips]')) {
+    const films = $$('.shelf__film', chips.parentElement), buttons = $$('[data-filter]', chips);
+    const inGroup = (film, b) => !b.dataset.filter || film.dataset.group === b.dataset.filter;
+    for (const b of buttons) {
+      $('.chip__n', b).textContent = films.filter(f => inGroup(f, b)).length;
+      b.addEventListener('click', () => {
+        for (const x of buttons) x.setAttribute('aria-pressed', String(x === b));
+        for (const f of films) f.hidden = !inGroup(f, b);
+      });
+    }
+  }
+
+  // A link elsewhere on the page can open an arch's shelf (the lead documentary opens the six short films from Mali).
+  for (const link of $$('[data-open-shelf]')) link.addEventListener('click', e => {
+    const btn = $(`[data-shelf][aria-controls="${link.dataset.openShelf}"]`);
+    if (!btn) return;
+    e.preventDefault();
+    if (btn.getAttribute('aria-expanded') !== 'true') btn.click();
+    else $(`#${link.dataset.openShelf}`).scrollIntoView({ block: 'nearest' });
   });
 
   // The arrows move two arches along. The small arches beneath light up for every arch in view, at any screen width.
